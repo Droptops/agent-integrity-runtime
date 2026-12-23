@@ -1,0 +1,12 @@
+# Proposal worker only. No network grants, providers, host mounts or GPU.
+version: 1
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+landlock:
+  compatibility: hard_requirement
+filesystem_policy:
+  include_workdir: false
+  read_only: [/bin, /usr, /lib, /etc, /proc, /dev/urandom]
+  read_write: [/tmp, /dev/null, /sandbox/workspace]
+network_policies: {}

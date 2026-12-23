@@ -1,0 +1,4 @@
+cryptography>=42
+jsonschema>=4.23,<5
+rfc8785>=0.1.4,<0.2
+pytest>=8,<10
